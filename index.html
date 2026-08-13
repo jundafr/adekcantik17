@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Portofolio</title>
+  <!-- Favicon Logo MJ Orange -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23f97316'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter, sans-serif' font-weight='900' font-size='45'>MJ</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    summary::-webkit-details-marker { display: none; }
+    summary { list-style: none; }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 min-h-screen p-4 md:p-8">
+
+  <div class="max-w-6xl mx-auto space-y-8">
+
+    <!-- Header / Brand -->
+    <div class="space-y-3">
+      <div class="flex items-center gap-3.5">
+        <div class="bg-orange-500 text-white font-black text-2xl md:text-3xl tracking-tighter w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center border border-orange-600 shadow-xs flex-shrink-0 select-none">
+          MJ
+        </div>
+        <div class="flex flex-col justify-center">
+          <span class="text-slate-400 font-bold text-[11px] uppercase tracking-wider block leading-tight">NABUNG DARI NOL</span>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight">Resume Portofolio</h1>
+        </div>
+      </div>
+
+      <div class="border-b border-slate-200/80 pt-1"></div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500 pt-0.5">
+        <p class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0 animate-pulse"></span>
+          <span id="last-update">Memuat data...</span>
+        </p>
+        <p>Portofolio ini berjalan sejak <strong class="text-slate-700 font-bold">3 Februari 2026</strong></p>
+      </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+        <div class="bg-slate-50 border-b border-slate-200/80 text-slate-900 font-extrabold text-xs uppercase px-4 py-2.5 tracking-wider text-center">
+          Summary Portfolio
+        </div>
+        <div class="p-4 space-y-2.5 text-xs font-medium my-auto">
+          <div class="flex justify-between border-b border-slate-100 pb-2">
+            <span class="text-slate-500">Total Deposit</span>
+            <span id="sum-deposit" class="font-bold text-slate-900">Rp0</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-100 pb-2">
+            <span class="text-slate-500">Sisa Cash</span>
+            <span id="sum-sisa-cash" class="font-bold text-slate-900">Rp0</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-100 pb-2">
+            <span class="text-slate-500">Total Invested</span>
+            <span id="sum-total-invested" class="font-bold text-slate-900">Rp0</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-100 pb-2">
+            <span class="text-slate-500">Nilai Pasar</span>
+            <span id="sum-nilai-pasar" class="font-bold text-slate-900">Rp0</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-100 pb-2 items-center">
+            <span class="text-slate-500">Floating PnL</span>
+            <span id="sum-floating-pnl" class="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">Rp0 (+0.00%)</span>
+          </div>
+          <div class="flex justify-between pt-1 items-center">
+            <span class="font-bold text-slate-900 uppercase">Total Portofolio</span>
+            <span id="sum-total-porto" class="font-extrabold text-slate-900 text-sm">Rp0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4 flex flex-col justify-between">
+        <!-- REALISASI PROFIT / LOSS -->
+        <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-slate-50 border-b border-slate-200/80 text-slate-900 font-extrabold text-xs uppercase px-4 py-2.5 tracking-wider text-center">
+            Realisasi Profit / Loss
+          </div>
+          <div class="p-4 space-y-2.5 text-xs font-medium">
+            <div class="flex justify-between border-b border-slate-100 pb-2">
+              <span class="text-slate-500">Capital Gain</span>
+              <span id="sum-cap-gain" class="font-bold text-rose-600">Rp0</span>
+            </div>
+            <div class="flex justify-between border-b border-slate-100 pb-2">
+              <span class="text-slate-500">Dividen Diterima</span>
+              <span id="sum-dividen-rec" class="font-bold text-emerald-600">Rp0</span>
+            </div>
+            <div class="flex justify-between border-b border-slate-100 pb-2">
+              <span class="text-slate-500">Winrate</span>
+              <span id="sum-winrate" class="font-bold text-slate-900">0%</span>
+            </div>
+            <div class="flex justify-between items-center pt-0.5">
+              <span class="font-bold text-slate-900 uppercase">Kumulatif Gain</span>
+              <span id="sum-kumulatif-gain" class="font-extrabold text-sm text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">Rp0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAX GAIN & MAX LOSS (Hanya tampil di Desktop / md ke atas) -->
+        <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-sm">
+            <div class="bg-emerald-600 text-white font-extrabold text-xs uppercase px-3 py-1.5 tracking-wider text-center">
+              Max Gain
+            </div>
+            <div class="p-3 text-xs flex justify-between items-center font-bold">
+              <div class="flex items-center gap-2">
+                <img id="max-gain-logo" src="" class="w-6 h-6 rounded-full object-cover border border-slate-200/80 shadow-xs flex-shrink-0 hidden" alt="logo">
+                <span id="max-gain-ticker" class="text-slate-900 font-extrabold text-sm">----</span>
+              </div>
+              <span id="max-gain-rp" class="text-slate-900">Rp0</span>
+              <span id="max-gain-pct" class="text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200/60">+0.00%</span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-sm">
+            <div class="bg-rose-600 text-white font-extrabold text-xs uppercase px-3 py-1.5 tracking-wider text-center">
+              Max Loss
+            </div>
+            <div class="p-3 text-xs flex justify-between items-center font-bold">
+              <div class="flex items-center gap-2">
+                <img id="max-loss-logo" src="" class="w-6 h-6 rounded-full object-cover border border-slate-200/80 shadow-xs flex-shrink-0 hidden" alt="logo">
+                <span id="max-loss-ticker" class="text-slate-900 font-extrabold text-sm">----</span>
+              </div>
+              <span id="max-loss-rp" class="text-slate-900">Rp0</span>
+              <span id="max-loss-pct" class="text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200/60">-0.00%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 01: POSISI AKTIF -->
+    <div class="space-y-3">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400">01</span> Posisi Aktif
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Harga diperbarui otomatis tiap 15–20 menit selama jam bursa. Akumulasi dividen dihitung dari total baris di tabel Penerimaan Dividen.
+        </p>
+      </div>
+
+      <div class="hidden md:block bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-sm overflow-x-auto">
+        <table class="w-full text-left text-xs whitespace-nowrap">
+          <thead class="bg-slate-50 border-b border-slate-200/80 text-slate-400 font-bold uppercase tracking-wider">
+            <tr>
+              <th class="py-3 px-4">KODE</th>
+              <th class="py-3 px-3 text-right">LOT</th>
+              <th class="py-3 px-3 text-right">AVG BELI</th>
+              <th class="py-3 px-3 text-right">HARGA BELI</th>
+              <th class="py-3 px-3 text-right">HARGA KINI</th>
+              <th class="py-3 px-3 text-right">NILAI PASAR</th>
+              <th class="py-3 px-3 text-right">FLOATING (RP)</th>
+              <th class="py-3 px-3 text-right">FLOATING (%)</th>
+              <th class="py-3 px-3 text-right">ALOKASI</th>
+              <th class="py-3 px-4 text-right">AKUM. DIVIDEN</th>
+            </tr>
+          </thead>
+          <tbody id="table-posisi-aktif" class="divide-y divide-slate-100 font-medium">
+            <tr><td colspan="10" class="text-center py-6 text-slate-400">Memuat data posisi aktif...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="mobile-posisi-aktif" class="block md:hidden space-y-4">
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 text-center text-slate-400 text-xs shadow-xs">
+          Memuat data posisi aktif...
+        </div>
+      </div>
+    </div>
+
+    <!-- MAX GAIN & MAX LOSS (Khusus Tampilan HP: Muncul di bawah Posisi Aktif) -->
+    <div class="block md:hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-sm">
+        <div class="bg-emerald-600 text-white font-extrabold text-xs uppercase px-3 py-1.5 tracking-wider text-center">
+          Max Gain
+        </div>
+        <div class="p-3 text-xs flex justify-between items-center font-bold">
+          <div class="flex items-center gap-2">
+            <img id="max-gain-logo-m" src="" class="w-6 h-6 rounded-full object-cover border border-slate-200/80 shadow-xs flex-shrink-0 hidden" alt="logo">
+            <span id="max-gain-ticker-m" class="text-slate-900 font-extrabold text-sm">----</span>
+          </div>
+          <span id="max-gain-rp-m" class="text-slate-900">Rp0</span>
+          <span id="max-gain-pct-m" class="text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200/60">+0.00%</span>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-sm">
+        <div class="bg-rose-600 text-white font-extrabold text-xs uppercase px-3 py-1.5 tracking-wider text-center">
+          Max Loss
+        </div>
+        <div class="p-3 text-xs flex justify-between items-center font-bold">
+          <div class="flex items-center gap-2">
+            <img id="max-loss-logo-m" src="" class="w-6 h-6 rounded-full object-cover border border-slate-200/80 shadow-xs flex-shrink-0 hidden" alt="logo">
+            <span id="max-loss-ticker-m" class="text-slate-900 font-extrabold text-sm">----</span>
+          </div>
+          <span id="max-loss-rp-m" class="text-slate-900">Rp0</span>
+          <span id="max-loss-pct-m" class="text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200/60">-0.00%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 02: SAHAM YANG TELAH DIJUAL -->
+    <div class="space-y-3">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400">02</span> Saham yang Telah Dijual
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">Dikelompokkan per tahun penjualan.</p>
+      </div>
+
+      <div id="closed-accordion-container" class="space-y-3">
+        <div class="bg-white border border-slate-200/80 rounded-xl p-6 text-center text-slate-400 text-xs shadow-xs">
+          Memuat riwayat penjualan...
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 03: PENERIMAAN DIVIDEN -->
+    <div class="space-y-2">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400">03</span> Penerimaan Dividen
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Total dividen diterima sejak portofolio ini dibuat: <strong id="total-dividen-text" class="text-emerald-600">Rp0</strong>
+        </p>
+      </div>
+
+      <div class="hidden md:block bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-sm overflow-x-auto">
+        <table class="w-full text-left text-xs whitespace-nowrap">
+          <thead class="bg-slate-50 border-b border-slate-200/80 text-slate-400 font-bold uppercase tracking-wider">
+            <tr>
+              <th class="py-3 px-4">TANGGAL</th>
+              <th class="py-3 px-3">KODE</th>
+              <th class="py-3 px-3 text-right">LOT</th>
+              <th class="py-3 px-3 text-right">DIV/SAHAM</th>
+              <th class="py-3 px-3 text-right">YIELD</th>
+              <th class="py-3 px-4 text-right">TOTAL DIVIDEN</th>
+            </tr>
+          </thead>
+          <tbody id="table-dividen" class="divide-y divide-slate-100 font-medium">
+            <tr><td colspan="6" class="text-center py-6 text-slate-400">Memuat riwayat dividen...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="mobile-dividen" class="block md:hidden space-y-3">
+        <div class="bg-white border border-slate-200/80 rounded-xl p-6 text-center text-slate-400 text-xs shadow-xs">
+          Memuat riwayat dividen...
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 04: RIWAYAT DEPOSIT -->
+    <div class="space-y-3">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400">04</span> Riwayat Deposit
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Total akumulasi deposit masuk: <strong id="total-deposit-text" class="text-slate-900 font-bold">Rp0</strong>
+        </p>
+      </div>
+
+      <div id="deposit-accordion-container" class="space-y-3">
+        <div class="bg-white border border-slate-200/80 rounded-xl p-6 text-center text-slate-400 text-xs shadow-xs">
+          Memuat riwayat deposit...
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const SHEET_ID = "1r490j2gzYboSPm4cEVyBb1Yr5TzHWQeRJ-TxYUWXEJc";
+
+    const INDO_MONTHS = {
+      'januari': 0, 'jan': 0, 'februari': 1, 'feb': 1, 'maret': 2, 'mar': 2,
+      'april': 3, 'apr': 3, 'mei': 4, 'juni': 5, 'jun': 5, 'juli': 6, 'jul': 6,
+      'agustus': 7, 'ags': 7, 'agu': 7, 'september': 8, 'sep': 8, 'oktober': 9, 'okt': 9,
+      'november': 10, 'nov': 10, 'desember': 11, 'des': 11
+    };
+
+    const MONTH_NAMES_INDO = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni", 
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    function parseCSV(text) {
+      if (!text || typeof text !== 'string') return [];
+      const trimmed = text.trim();
+      if (trimmed.startsWith('<!DOCTYPE') || trimmed.startsWith('<html') || trimmed.startsWith('<HTML')) return [];
+
+      const lines = trimmed.split(/\r?\n/).filter(line => line.trim() !== '');
+      if (lines.length < 1) return [];
+
+      const splitRow = (row) => {
+        const res = [];
+        let curr = '';
+        let inQuotes = false;
+        for (let i = 0; i < row.length; i++) {
+          const c = row[i];
+          if (c === '"') {
+            inQuotes = !inQuotes;
+          } else if (c === ',' && !inQuotes) {
+            res.push(curr.trim().replace(/^"|"$/g, ''));
+            curr = '';
+          } else {
+            curr += c;
+          }
+        }
+        res.push(curr.trim().replace(/^"|"$/g, ''));
+        return res;
+      };
+
+      const headers = splitRow(lines[0]);
+      const result = [];
+      for (let i = 1; i < lines.length; i++) {
+        const values = splitRow(lines[i]);
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = values[idx] !== undefined ? values[idx] : '';
+        });
+        result.push(obj);
+      }
+      return result;
+    }
+
+    function parseIndoDate(dateStr) {
+      if (!dateStr || typeof dateStr !== 'string') return null;
+      const str = dateStr.trim().toLowerCase();
+      if (!str || str === '-') return null;
+
+      const parts = str.split(/[\s\-\/]+/);
+      if (parts.length === 3) {
+        let day, month, year;
+        if (parts[0].length === 4) {
+          year = parseInt(parts[0]);
+          month = isNaN(parts[1]) ? INDO_MONTHS[parts[1]] : parseInt(parts[1]) - 1;
+          day = parseInt(parts[2]);
+        } else {
+          day = parseInt(parts[0]);
+          month = isNaN(parts[1]) ? INDO_MONTHS[parts[1]] : parseInt(parts[1]) - 1;
+          year = parseInt(parts[2]);
+        }
+        if (!isNaN(day) && month !== undefined && !isNaN(month) && !isNaN(year)) {
+          if (year < 100) year += 2000;
+          return new Date(year, month, day);
+        }
+      }
+
+      const d = new Date(str);
+      return !isNaN(d.getTime()) ? d : null;
+    }
+
+    function formatFullIndoDate(dateObj, fallbackStr) {
+      if (!dateObj || isNaN(dateObj.getTime())) return fallbackStr || '-';
+      const day = dateObj.getDate();
+      const monthName = MONTH_NAMES_INDO[dateObj.getMonth()];
+      const year = dateObj.getFullYear();
+      return `${day} ${monthName} ${year}`;
+    }
+
+    function cleanNum(val) {
+      if (val === null || val === undefined) return 0;
+      if (typeof val === 'number') return val;
+      const str = String(val).replace(/Rp|\.|%|\s/g, '').replace(',', '.');
+      return parseFloat(str) || 0;
+    }
+
+    function formatRp(num) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 })
+        .format(num)
+        .replace('Rp', 'Rp');
+    }
+
+    function formatPct(num) {
+      const isPositive = num > 0;
+      const prefix = isPositive ? '+' : '';
+      return `${prefix}${num.toFixed(2)}%`;
+    }
+
+    function getRowVal(row, keywords, colIdx) {
+      if (!row || typeof row !== 'object') return '';
+      const keys = Object.keys(row);
+      
+      for (let kw of keywords) {
+        const matchKey = keys.find(k => k.toLowerCase().replace(/[^a-z0-9]/g, '').includes(kw.toLowerCase().replace(/[^a-z0-9]/g, '')));
+        if (matchKey && row[matchKey] !== undefined && row[matchKey] !== null && String(row[matchKey]).trim() !== '') {
+          return String(row[matchKey]).trim();
+        }
+      }
+      
+      if (colIdx !== undefined && keys[colIdx] !== undefined && row[keys[colIdx]] !== undefined) {
+        return String(row[keys[colIdx]] ).trim();
+      }
+      return '';
+    }
+
+    async function fetchSheetData(tabNames) {
+      const cacheBuster = new Date().getTime();
+      for (let tab of tabNames) {
+        try {
+          const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}&t=${cacheBuster}`;
+          const res = await fetch(url);
+          const csvText = await res.text();
+          if (csvText.includes("<!DOCTYPE html>")) continue;
+          const parsed = parseCSV(csvText);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        } catch (e) {}
+      }
+      return [];
+    }
+
+    function renderSummaryCard(sumRes) {
+      if (!sumRes || sumRes.length === 0) return;
+      const s = sumRes[0];
+      
+      document.getElementById('sum-deposit').innerText = formatRp(cleanNum(s.totalDeposit));
+      document.getElementById('sum-sisa-cash').innerText = formatRp(cleanNum(s.sisaCash));
+      document.getElementById('sum-total-invested').innerText = formatRp(cleanNum(s.totalInvested));
+      document.getElementById('sum-nilai-pasar').innerText = formatRp(cleanNum(s.nilaiPasar));
+      document.getElementById('sum-total-porto').innerText = formatRp(cleanNum(s.totalPortofolio));
+
+      const floatRp = cleanNum(s.floatingPnl);
+      const rawFloatPct = String(s.floatingDepositPct || '');
+      const floatPct = cleanNum(s.floatingDepositPct) * (rawFloatPct.includes('%') ? 1 : (cleanNum(s.floatingDepositPct) < 1 && cleanNum(s.floatingDepositPct) > -1 ? 100 : 1));
+      
+      const pnlEl = document.getElementById('sum-floating-pnl');
+      pnlEl.innerText = `${formatRp(floatRp)} (${formatPct(floatPct)})`;
+      pnlEl.className = `font-bold px-2 py-0.5 rounded border ${floatRp >= 0 ? 'text-emerald-600 bg-emerald-50 border-emerald-200/60' : 'text-rose-600 bg-rose-50 border-rose-200/60'}`;
+
+      const capGain = cleanNum(s.capitalGain);
+      const capEl = document.getElementById('sum-cap-gain');
+      capEl.innerText = formatRp(capGain);
+      capEl.className = `font-bold ${capGain >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      const divRec = cleanNum(s.akumulasiDividen);
+      document.getElementById('sum-dividen-rec').innerText = formatRp(divRec);
+      document.getElementById('total-dividen-text').innerText = formatRp(divRec);
+
+      const winrateVal = cleanNum(s.winrate) * (String(s.winrate || '').includes('%') ? 1 : (cleanNum(s.winrate) < 1 ? 100 : 1));
+      document.getElementById('sum-winrate').innerText = `${winrateVal.toFixed(2)}%`;
+
+      const kumulatifVal = cleanNum(s.kumulatifGain);
+      const kumulatifEl = document.getElementById('sum-kumulatif-gain');
+      kumulatifEl.innerText = formatRp(kumulatifVal);
+      kumulatifEl.className = `font-extrabold text-sm px-2 py-0.5 rounded border ${kumulatifVal >= 0 ? 'text-emerald-600 bg-emerald-50 border-emerald-200/60' : 'text-rose-600 bg-rose-50 border-rose-200/60'}`;
+
+      const gainTicker = s.maxGainTicker ? String(s.maxGainTicker).trim().toUpperCase() : '';
+      document.getElementById('max-gain-ticker').innerText = gainTicker || '-';
+      document.getElementById('max-gain-ticker-m').innerText = gainTicker || '-';
+      if (gainTicker && gainTicker !== '-') {
+        ['max-gain-logo', 'max-gain-logo-m'].forEach(id => {
+          const gainLogo = document.getElementById(id);
+          gainLogo.src = `https://assets.stockbit.com/logos/companies/${gainTicker}.png`;
+          gainLogo.onerror = function() {
+            this.onerror = null;
+            this.src = `https://ui-avatars.com/api/?name=${gainTicker}&background=0f172a&color=fff&rounded=true&bold=true`;
+          };
+          gainLogo.classList.remove('hidden');
+        });
+      }
+
+      const maxGainPct = cleanNum(s.maxGainPct) * (String(s.maxGainPct || '').includes('%') ? 1 : (cleanNum(s.maxGainPct) < 1 && cleanNum(s.maxGainPct) > -1 ? 100 : 1));
+      document.getElementById('max-gain-pct').innerText = formatPct(maxGainPct);
+      document.getElementById('max-gain-pct-m').innerText = formatPct(maxGainPct);
+      document.getElementById('max-gain-rp').innerText = formatRp(cleanNum(s.maxGainRp));
+      document.getElementById('max-gain-rp-m').innerText = formatRp(cleanNum(s.maxGainRp));
+
+      const lossTicker = s.maxLossTicker ? String(s.maxLossTicker).trim().toUpperCase() : '';
+      document.getElementById('max-loss-ticker').innerText = lossTicker || '-';
+      document.getElementById('max-loss-ticker-m').innerText = lossTicker || '-';
+      if (lossTicker && lossTicker !== '-') {
+        ['max-loss-logo', 'max-loss-logo-m'].forEach(id => {
+          const lossLogo = document.getElementById(id);
+          lossLogo.src = `https://assets.stockbit.com/logos/companies/${lossTicker}.png`;
+          lossLogo.onerror = function() {
+            this.onerror = null;
+            this.src = `https://ui-avatars.com/api/?name=${lossTicker}&background=0f172a&color=fff&rounded=true&bold=true`;
+          };
+          lossLogo.classList.remove('hidden');
+        });
+      }
+
+      const maxLossPct = cleanNum(s.maxLossPct) * (String(s.maxLossPct || '').includes('%') ? 1 : (cleanNum(s.maxLossPct) < 1 && cleanNum(s.maxLossPct) > -1 ? 100 : 1));
+      document.getElementById('max-loss-pct').innerText = formatPct(maxLossPct);
+      document.getElementById('max-loss-pct-m').innerText = formatPct(maxLossPct);
+      document.getElementById('max-loss-rp').innerText = formatRp(cleanNum(s.maxLossRp));
+      document.getElementById('max-loss-rp-m').innerText = formatRp(cleanNum(s.maxLossRp));
+    }
+
+    function renderPosisiAktif(posisiRes) {
+      const tbodyPosisi = document.getElementById('table-posisi-aktif');
+      const mobilePosisiContainer = document.getElementById('mobile-posisi-aktif');
+
+      if (posisiRes && posisiRes.length > 0) {
+        tbodyPosisi.innerHTML = '';
+        mobilePosisiContainer.innerHTML = '';
+
+        posisiRes.forEach(item => {
+          const ticker = item.kode || item.Kode || item.Ticker || item.ticker || '';
+          const cleanTicker = String(ticker).trim().toUpperCase();
+          if (!cleanTicker || cleanTicker === 'KODE') return;
+
+          const floatingRp = cleanNum(item.floatingRp || item['Floating Rp']);
+          const rawPct = String(item.floatingPct || item['Floating %'] || '');
+          const floatingPct = cleanNum(rawPct) * (rawPct.includes('%') ? 1 : (cleanNum(rawPct) < 1 && cleanNum(rawPct) > -1 ? 100 : 1));
+          const colorClass = floatingRp >= 0 ? 'text-emerald-600' : 'text-rose-600';
+          
+          const isSyariah = item.isSyariah && (
+            String(item.isSyariah).toLowerCase() === 'true' || 
+            String(item.isSyariah).toLowerCase() === 'syariah' || 
+            String(item.isSyariah) === '✅'
+          );
+
+          const logoUrl = `https://assets.stockbit.com/logos/companies/${cleanTicker}.png`;
+          const fallbackLogo = `https://ui-avatars.com/api/?name=${cleanTicker}&background=0f172a&color=fff&rounded=true&bold=true`;
+
+          tbodyPosisi.innerHTML += `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3 px-4 font-bold text-slate-900 flex items-center gap-2">
+                <img src="${logoUrl}" onerror="this.onerror=null; this.src='${fallbackLogo}';" alt="${cleanTicker}" class="w-6 h-6 rounded-full object-cover border border-slate-200/80 shadow-xs flex-shrink-0">
+                <span class="text-sm font-bold tracking-tight w-12 flex-shrink-0">${cleanTicker}</span>
+                ${isSyariah ? `<span class="bg-slate-100 text-slate-500 font-mono text-[10px] px-1.5 py-0.5 rounded-md border border-slate-200/80 font-normal whitespace-nowrap flex-shrink-0">syariah</span>` : ''}
+              </td>
+              <td class="py-3 px-3 text-right text-slate-600">${cleanNum(item.lot || item.Lot).toLocaleString('id-ID')}</td>
+              <td class="py-3 px-3 text-right text-slate-600">${formatRp(cleanNum(item.avgBeli || item['Avg Beli']))}</td>
+              <td class="py-3 px-3 text-right text-slate-600">${formatRp(cleanNum(item.hargaBeli || item['Harga Beli']))}</td>
+              <td class="py-3 px-3 text-right text-slate-900 font-semibold">${formatRp(cleanNum(item.hargaKini || item['Harga Kini']))}</td>
+              <td class="py-3 px-3 text-right text-slate-900 font-semibold">${formatRp(cleanNum(item.nilaiPasar || item['Nilai Pasar']))}</td>
+              <td class="py-3 px-3 text-right font-bold ${colorClass}">${formatRp(floatingRp)}</td>
+              <td class="py-3 px-3 text-right font-bold ${colorClass}">${formatPct(floatingPct)}</td>
+              <td class="py-3 px-3 text-right text-slate-500">${cleanNum(item.alokasiPct || item['Alokasi %']).toFixed(1)}%</td>
+              <td class="py-3 px-4 text-right text-emerald-600 font-medium">${formatRp(cleanNum(item.akumDividen || item['Akum Dividen']))}</td>
+            </tr>
+          `;
+
+          mobilePosisiContainer.innerHTML += `
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-2">
+              <div class="flex items-center gap-2 pb-2 mb-1 border-b border-dashed border-slate-200">
+                <img src="${logoUrl}" onerror="this.onerror=null; this.src='${fallbackLogo}';" alt="${cleanTicker}" class="w-6 h-6 rounded-full object-cover border border-slate-200/80 flex-shrink-0">
+                <span class="text-base font-extrabold text-slate-900 tracking-tight">${cleanTicker}</span>
+                ${isSyariah ? `<span class="bg-slate-100 text-slate-500 font-mono text-[10px] px-2 py-0.5 rounded-md border border-slate-200/80 font-normal">syariah</span>` : ''}
+              </div>
+              <div class="divide-y divide-slate-100 text-xs font-medium">
+                <div class="flex justify-between items-center py-1.5"><span class="text-slate-400 font-mono tracking-wider text-[10px] uppercase">LOT</span><span class="text-slate-900 font-semibold">${cleanNum(item.lot || item.Lot).toLocaleString('id-ID')}</span></div>
+                <div class="flex justify-between items-center py-1.5"><span class="text-slate-400 font-mono tracking-wider text-[10px] uppercase">AVG BELI</span><span class="text-slate-900 font-semibold">${formatRp(cleanNum(item.avgBeli || item['Avg Beli']))}</span></div>
+                <div class="flex justify-between items-center py-1.5"><span class="text-slate-400 font-mono tracking-wider text-[10px] uppercase">HARGA BELI</span><span class="text-slate-900 font-semibold">${formatRp(cleanNum(item.hargaBeli || item['Harga Beli']))}</span></div>
+                <div class="flex justify-between items-center py-1.5"><span class="text-slate-400 font-mono tracking-wider text-[10px] uppercase">HARGA KINI</span><span class="text-slate-900 font-semibold">${formatRp(cleanNum(item.hargaKini || item['Harga Kini']))}</span></div>
+                <div class="flex justify-between items-center py-1.5"><span class="text-slate-400 font-mono tracking-wider text-[10px] uppercase">NILAI PASAR</span><span class="text-slate-900 font-semibold">${formatRp(cleanNum(item.nilaiPasar || item['Nilai Pasar']))}</span></div>
+                
+                <div class="flex justify-between items-center py-2"><span class="text-slate-700 font-bold tracking-wider text-[11px] uppercase">FLOATING (RP)</span><span class="text-sm font-black ${colorClass}">${formatRp(floatingRp)}</span></div>
+                
+                <div class="flex justify-between items-center py-0.5 text-[11px] text-slate-500"><span class="font-mono tracking-wider text-[9px] uppercase">FLOATING (%)</span><span class="font-bold ${colorClass}">${formatPct(floatingPct)}</span></div>
+                <div class="flex justify-between items-center py-0.5 text-[11px] text-slate-500"><span class="font-mono tracking-wider text-[9px] uppercase">ALOKASI</span><span class="font-medium text-slate-700">${cleanNum(item.alokasiPct || item['Alokasi %']).toFixed(1)}%</span></div>
+                <div class="flex justify-between items-center py-0.5 text-[11px] text-slate-500"><span class="font-mono tracking-wider text-[9px] uppercase">AKUM. DIVIDEN</span><span class="font-semibold text-emerald-600">${formatRp(cleanNum(item.akumDividen || item['Akum Dividen']))}</span></div>
+              </div>
+            </div>
+          `;
+        });
+      } else {
+        tbodyPosisi.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-slate-400">Belum ada posisi aktif</td></tr>`;
+        mobilePosisiContainer.innerHTML = `<div class="bg-white border border-slate-200/80 rounded-2xl p-6 text-center text-slate-400 text-xs shadow-xs">Belum ada posisi aktif</div>`;
+      }
+    }
+
+    function renderClosedPosition(closedRes) {
+      const containerClosed = document.getElementById('closed-accordion-container');
+      
+      if (closedRes && closedRes.length > 0) {
+        const groupedData = new Map();
+
+        closedRes.forEach((item) => {
+          const ticker = getRowVal(item, ['kode', 'ticker', 'saham', 'code'], 0).toUpperCase();
+          if (!ticker || ticker === 'KODE' || ticker === 'TICKER' || ticker === 'TOTAL') return;
+
+          const tglBeliStr = getRowVal(item, ['tgl beli', 'beli', 'tanggal beli'], 1);
+          const tglJualStr = getRowVal(item, ['tgl jual', 'jual', 'tanggal jual'], 2);
+          
+          let dateObj = parseIndoDate(tglJualStr) || parseIndoDate(tglBeliStr);
+          let year = dateObj ? dateObj.getFullYear() : 2026;
+          let monthIdx = dateObj ? dateObj.getMonth() : 0;
+          let timestamp = dateObj ? dateObj.getTime() : 0;
+
+          const lot = cleanNum(getRowVal(item, ['lot', 'jumlah lot'], 3));
+          const nilaiBeli = cleanNum(getRowVal(item, ['nilai beli', 'total beli', 'harga beli'], 4));
+          const nilaiJual = cleanNum(getRowVal(item, ['nilai jual', 'total jual', 'harga jual'], 5));
+          
+          const rawPct = getRowVal(item, ['gain', 'loss', 'delta', '∆', 'pnl', '%'], 6);
+          let gainPct = cleanNum(rawPct);
+          if (String(rawPct).includes('%')) {
+            gainPct = cleanNum(rawPct);
+          } else if (gainPct < 1 && gainPct > -1 && gainPct !== 0) {
+            gainPct = gainPct * 100;
+          }
+
+          const ket = getRowVal(item, ['keterangan', 'ket', 'notes', 'remark'], 9);
+
+          if (!groupedData.has(year)) {
+            groupedData.set(year, new Map());
+          }
+          const monthMap = groupedData.get(year);
+          if (!monthMap.has(monthIdx)) {
+            monthMap.set(monthIdx, []);
+          }
+          monthMap.get(monthIdx).push({
+            _ticker: ticker,
+            _tglBeliStr: tglBeliStr,
+            _tglJualStr: tglJualStr,
+            _lot: lot,
+            _nilaiBeli: nilaiBeli,
+            _nilaiJual: nilaiJual,
+            _gainPct: gainPct,
+            _ket: ket,
+            _timestamp: timestamp,
+            _dateObj: dateObj
+          });
+        });
+
+        if (groupedData.size === 0) {
+          containerClosed.innerHTML = `<div class="bg-white border border-slate-200/80 rounded-xl p-6 text-center text-slate-400 text-xs shadow-xs">Belum ada data saham yang dijual</div>`;
+          return;
+        }
+
+        containerClosed.innerHTML = '';
+        const sortedYears = Array.from(groupedData.keys()).sort((a, b) => b - a);
+
+        sortedYears.forEach((yr, yrIdx) => {
+          const isLatestYear = (yrIdx === 0);
+          const monthMap = groupedData.get(yr);
+          
+          let yearTotalTx = 0;
+          monthMap.forEach(items => yearTotalTx += items.length);
+
+          const sortedMonths = Array.from(monthMap.keys()).sort((a, b) => b - a);
+
+          let monthsHtml = '';
+          sortedMonths.forEach((mIdx, mIdxIdx) => {
+            const isLatestMonth = (isLatestYear && mIdxIdx === 0);
+            const items = monthMap.get(mIdx);
+            items.sort((a, b) => b._timestamp - a._timestamp);
+
+            const monthName = MONTH_NAMES_INDO[mIdx];
+            const monthTxCount = items.length;
+
+            let tableRowsHtml = '';
+            items.forEach(item => {
+              const ticker = item._ticker;
+              const dateBeliObj = parseIndoDate(item._tglBeliStr);
+              const dateJualObj = parseIndoDate(item._tglJualStr);
+              const tglBeli = dateBeliObj ? formatFullIndoDate(dateBeliObj, item._tglBeliStr) : (item._tglBeliStr || '-');
+              const tglJual = dateJualObj ? formatFullIndoDate(dateJualObj, item._tglJualStr) : (item._tglJualStr || '-');
+
+              const gainRp = item._nilaiJual - item._nilaiBeli;
+              const colorClass = item._gainPct >= 0 ? 'text-emerald-600' : 'text-rose-600';
+
+              const logoUrl = `https://assets.stockbit.com/logos/companies/${ticker}.png`;
+              const fallbackLogo = `https://ui-avatars.com/api/?name=${ticker}&background=0f172a&color=fff&rounded=true&bold=true`;
+
+              tableRowsHtml += `
+                <tr class="hover:bg-slate-50/80 transition text-[11px]">
+                  <td class="py-3 px-3 font-bold text-slate-900 align-middle">
+                    <div class="inline-flex items-center gap-1.5">
+                      <img src="${logoUrl}" onerror="this.onerror=null; this.src='${fallbackLogo}';" alt="${ticker}" class="w-5 h-5 rounded-full object-cover border border-slate-200/80 shadow-xs flex-shrink-0">
+                      <span class="font-bold tracking-tight text-xs">${ticker}</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-2.5 text-slate-500 hidden md:table-cell align-middle">${tglBeli}</td>
+                  <td class="py-3 px-2.5 text-slate-500 align-middle">${tglJual}</td>
+                  <td class="py-3 px-2.5 text-right text-slate-600 align-middle">${item._lot.toLocaleString('id-ID')}</td>
+                  <td class="py-3 px-2.5 text-right text-slate-600 hidden md:table-cell align-middle">${formatRp(item._nilaiBeli)}</td>
+                  <td class="py-3 px-2.5 text-right text-slate-900 font-semibold hidden md:table-cell align-middle">${formatRp(item._nilaiJual)}</td>
+                  <td class="py-3 px-2.5 text-right font-bold ${colorClass} align-middle leading-tight">
+                    <div>${formatRp(gainRp)}</div>
+                    <div class="text-[10px] font-semibold mt-0.5">(${formatPct(item._gainPct)})</div>
+                  </td>
+                  <td class="py-3 px-3 hidden md:table-cell align-middle">
+                    ${item._ket ? `<span class="bg-slate-100 text-slate-600 text-[9px] font-medium px-1.5 py-0.5 rounded-full border border-slate-200">${item._ket}</span>` : `<span class="text-slate-400">-</span>`}
+                  </td>
+                </tr>
+              `;
+            });
+
+            monthsHtml += `
+              <details ${isLatestMonth ? 'open' : ''} class="group/month bg-white border border-slate-200/80 rounded-lg overflow-hidden shadow-2xs">
+                <summary class="flex justify-between items-center px-3.5 py-2.5 bg-slate-50/80 hover:bg-slate-100/80 cursor-pointer select-none font-semibold text-slate-800 text-xs md:text-sm transition">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 group-open/month:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <span>${monthName} ${yr}</span>
+                  </div>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded-full border border-slate-200 font-medium">
+                    ${monthTxCount} transaksi
+                  </span>
+                </summary>
+                <div class="overflow-x-auto border-t border-slate-200/60">
+                  <table class="w-full text-left whitespace-nowrap">
+                    <thead class="bg-slate-50 border-b border-slate-200/80 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                      <tr>
+                        <th class="py-2.5 px-3">KODE</th>
+                        <th class="py-2.5 px-2.5 hidden md:table-cell">BELI</th>
+                        <th class="py-2.5 px-2.5">JUAL</th>
+                        <th class="py-2.5 px-2.5 text-right">LOT</th>
+                        <th class="py-2.5 px-2.5 text-right hidden md:table-cell">NILAI BELI</th>
+                        <th class="py-2.5 px-2.5 text-right hidden md:table-cell">NILAI JUAL</th>
+                        <th class="py-2.5 px-2.5 text-right">CAPITAL GAIN</th>
+                        <th class="py-2.5 px-3 hidden md:table-cell">KET.</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 font-medium">
+                      ${tableRowsHtml}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            `;
+          });
+
+          const yearAccordionHtml = `
+            <details ${isLatestYear ? 'open' : ''} class="group bg-slate-50/50 hover:bg-slate-50 border border-slate-200/80 rounded-xl overflow-hidden shadow-2xs transition-all">
+              <summary class="flex justify-between items-center px-4 py-3 md:py-3.5 cursor-pointer select-none font-bold text-slate-900 text-sm md:text-base transition">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-slate-500 transition-transform duration-200 group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                  </svg>
+                  <span class="text-slate-900 font-extrabold tracking-tight">${yr}</span>
+                </div>
+                <span class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-full border border-slate-200/80 font-medium">
+                  ${yearTotalTx} transaksi
+                </span>
+              </summary>
+              <div class="p-3 space-y-2.5 bg-white border-t border-slate-200/80">
+                ${monthsHtml}
+              </div>
+            </details>
+          `;
+
+          containerClosed.innerHTML += yearAccordionHtml;
+        });
+
+      } else {
+        containerClosed.innerHTML = `<div class="bg-white border border-slate-200/80 rounded-xl p-6 text-center text-slate-400 text-xs shadow-xs">Belum ada data saham yang dijual</div>`;
+      }
+    }
+
+    function renderDividen(divRes) {
+      const tbodyDiv = document.getElementById('table-dividen');
+      const mobileDivContainer = document.getElementById('mobile-dividen');
+      
+      tbodyDiv.innerHTML = '';
+      mobileDivContainer.innerHTML = '';
+
+      if (divRes && divRes.length > 0) {
+        divRes.forEach((item, idx) => {
+          const rawTicker = getRowVal(item, ['kode', 'ticker', 'saham'], 1);
+          const ticker = String(rawTicker).trim().toUpperCase();
+          if (!ticker || ticker === 'KODE') return;
+
+          const tgl = getRowVal(item, ['tanggal', 'tgl', 'date'], 0) || '-';
+          const lot = cleanNum(getRowVal(item, ['lot', 'jumlah lot'], 2));
+          const divPerSaham = cleanNum(getRowVal(item, ['div/saham', 'div', 'saham'], 3));
+          
+          const rawYield = String(getRowVal(item, ['yield', 'yield %'], 4) || '');
+          const yieldPct = cleanNum(rawYield) * (rawYield.includes('%') ? 1 : (cleanNum(rawYield) < 1 && cleanNum(rawYield) > 0 ? 100 : 1));
+          const totalDiv = cleanNum(getRowVal(item, ['total dividen', 'total'], 5));
+
+          const logoUrl = `https://assets.stockbit.com/logos/companies/${ticker}.png`;
+          const fallbackLogo = `https://ui-avatars.com/api/?name=${ticker}&background=0f172a&color=fff&rounded=true&bold=true`;
+
+          tbodyDiv.innerHTML += `
+            <tr class="hover:bg-slate-50/80 transition text-xs">
+              <td class="py-3 px-4 text-slate-600 align-middle">${tgl}</td>
+              <td class="py-3 px-3 font-bold text-slate-900 align-middle">
+                <div class="inline-flex items-center gap-2">
+                  <img src="${logoUrl}" onerror="this.onerror=null; this.src='${fallbackLogo}';" alt="${ticker}" class="w-6 h-6 rounded-full object-cover border border-slate-200/80 shadow-xs flex-shrink-0">
+                  <span class="font-bold tracking-tight text-sm">${ticker}</span>
+                </div>
+              </td>
+              <td class="py-3 px-3 text-right text-slate-600 align-middle">${lot.toLocaleString('id-ID')}</td>
+              <td class="py-3 px-3 text-right text-slate-600 align-middle">${formatRp(divPerSaham)}</td>
+              <td class="py-3 px-3 text-right text-emerald-600 font-semibold align-middle">+${yieldPct.toFixed(2)}%</td>
+              <td class="py-3 px-4 text-right text-emerald-600 font-bold align-middle">${formatRp(totalDiv)}</td>
+            </tr>
+          `;
+
+          mobileDivContainer.innerHTML += `
+            <div class="bg-white border border-slate-200/80 rounded-xl p-4 shadow-xs flex justify-between items-center">
+              <div class="flex items-center gap-3">
+                <img src="${logoUrl}" onerror="this.onerror=null; this.src='${fallbackLogo}';" alt="${ticker}" class="w-8 h-8 rounded-full object-cover border border-slate-200/80 shadow-xs">
+                <div>
+                  <div class="font-extrabold text-slate-900 tracking-tight">${ticker}</div>
+                  <div class="text-[10px] text-slate-500 font-medium">${tgl} • ${lot.toLocaleString('id-ID')} Lot</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-emerald-600 text-sm">${formatRp(totalDiv)}</div>
+                <div class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 rounded border border-emerald-200/60 inline-block">+${yieldPct.toFixed(2)}%</div>
+              </div>
+            </div>
+          `;
+        });
+      } else {
+        tbodyDiv.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-400 text-xs">Belum ada riwayat dividen</td></tr>`;
+        mobileDivContainer.innerHTML = `<div class="bg-white border border-slate-200/80 rounded-xl p-6 text-center text-slate-400 text-xs shadow-xs">Belum ada riwayat dividen</div>`;
+      }
+    }
+
+    function renderDeposit(depoRes) {
+      const containerDepo = document.getElementById('deposit-accordion-container');
+      if (depoRes && depoRes.length > 0) {
+        let calcTotalDepo = 0;
+        const groupedDepo = new Map();
+
+        depoRes.forEach((item, idx) => {
+          const tglStr = getRowVal(item, ['tanggal', 'tgl', 'date'], 0);
+          const amountStr = getRowVal(item, ['jumlah', 'deposit', 'nominal', 'rp'], 1);
+          const ketStr = getRowVal(item, ['keterangan', 'ket', 'note', 'remark'], 2);
+
+          if (!tglStr || tglStr.toLowerCase().includes('tanggal deposit') || tglStr === '-') return;
+
+          const amount = cleanNum(amountStr);
+          if (amount <= 0 && (!tglStr || tglStr === '-')) return;
+
+          calcTotalDepo += amount;
+
+          const dateObj = parseIndoDate(tglStr);
+          const year = dateObj ? dateObj.getFullYear() : 2026;
+          let monthIdx = dateObj ? dateObj.getMonth() : 0;
+          const timestamp = dateObj ? dateObj.getTime() : 0;
+          const fullDateStr = dateObj ? formatFullIndoDate(dateObj, tglStr) : tglStr;
+
+          if (!groupedDepo.has(year)) {
+            groupedDepo.set(year, new Map());
+          }
+          const monthMap = groupedDepo.get(year);
+          if (!monthMap.has(monthIdx)) {
+            monthMap.set(monthIdx, []);
+          }
+          monthMap.get(monthIdx).push({
+            _tglStr: fullDateStr,
+            _amount: amount,
+            _ketStr: ketStr && ketStr !== '-' ? ketStr : '',
+            _timestamp: timestamp,
+            _idx: idx
+          });
+        });
+
+        document.getElementById('total-deposit-text').innerText = formatRp(calcTotalDepo);
+
+        if (groupedDepo.size === 0) {
+          containerDepo.innerHTML = `<div class="bg-white border border-slate-200/80 rounded-xl p-6 text-center text-slate-400 text-xs shadow-xs">Belum ada riwayat deposit</div>`;
+          return;
+        }
+
+        containerDepo.innerHTML = '';
+        const sortedYears = Array.from(groupedDepo.keys()).sort((a, b) => b - a);
+
+        sortedYears.forEach((yr, yrIdx) => {
+          const monthMap = groupedDepo.get(yr);
+          let yearTotalAmount = 0;
+
+          const sortedMonths = Array.from(monthMap.keys()).sort((a, b) => b - a);
+
+          let monthsHtml = '';
+          sortedMonths.forEach((mIdx, mIdxIdx) => {
+            const items = monthMap.get(mIdx);
+            items.sort((a, b) => b._timestamp - a._timestamp);
+
+            const monthName = MONTH_NAMES_INDO[mIdx];
+            let monthTotalAmount = 0;
+
+            let tableRowsHtml = '';
+            items.forEach(item => {
+              monthTotalAmount += item._amount;
+              yearTotalAmount += item._amount;
+
+              tableRowsHtml += `
+                <tr class="hover:bg-slate-50/80 transition text-[11px]">
+                  <td class="py-2.5 px-3 text-slate-700 font-medium w-36 align-middle">${item._tglStr}</td>
+                  <td class="py-2.5 px-2.5 font-bold text-slate-900 w-36 align-middle">${formatRp(item._amount)}</td>
+                  <td class="py-2.5 px-2.5 text-slate-600 w-auto align-middle">
+                    ${item._ketStr ? `<span class="bg-slate-100 text-slate-600 text-[9px] font-medium px-1.5 py-0.5 rounded-full border border-slate-200">${item._ketStr}</span>` : `<span class="text-slate-400">-</span>`}
+                  </td>
+                </tr>
+              `;
+            });
+
+            monthsHtml += `
+              <details class="group/month bg-white border border-slate-200/80 rounded-lg overflow-hidden shadow-2xs">
+                <summary class="flex justify-between items-center px-3.5 py-2.5 bg-slate-50/80 hover:bg-slate-100/80 cursor-pointer select-none font-semibold text-slate-800 text-xs md:text-sm transition">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 group-open/month:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <span>${monthName} ${yr}</span>
+                  </div>
+                  <span class="bg-slate-100 text-slate-700 text-[11px] px-2.5 py-0.5 rounded-full border border-slate-200 font-bold">
+                    ${formatRp(monthTotalAmount)}
+                  </span>
+                </summary>
+                <div class="overflow-x-auto border-t border-slate-200/60">
+                  <table class="w-full text-left whitespace-nowrap">
+                    <thead class="bg-slate-50 border-b border-slate-200/80 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                      <tr>
+                        <th class="py-2.5 px-3 w-36">TANGGAL DEPOSIT</th>
+                        <th class="py-2.5 px-2.5 w-36">JUMLAH DEPOSIT</th>
+                        <th class="py-2.5 px-2.5 w-auto">KETERANGAN</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 font-medium">
+                      ${tableRowsHtml}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            `;
+          });
+
+          const yearAccordionHtml = `
+            <details class="group bg-slate-50/50 hover:bg-slate-50 border border-slate-200/80 rounded-xl overflow-hidden shadow-2xs transition-all">
+              <summary class="flex justify-between items-center px-4 py-3 md:py-3.5 cursor-pointer select-none font-bold text-slate-900 text-sm md:text-base transition">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-slate-500 transition-transform duration-200 group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                  </svg>
+                  <span class="text-slate-900 font-extrabold tracking-tight">${yr}</span>
+                </div>
+                <span class="bg-slate-100 text-slate-800 text-xs px-2.5 py-1 rounded-full border border-slate-200/80 font-extrabold">
+                  ${formatRp(yearTotalAmount)}
+                </span>
+              </summary>
+              <div class="p-3 space-y-2.5 bg-white border-t border-slate-200/80">
+                ${monthsHtml}
+              </div>
+            </details>
+          `;
+
+          containerDepo.innerHTML += yearAccordionHtml;
+        });
+
+      } else {
+        containerDepo.innerHTML = `<div class="bg-white border border-slate-200/80 rounded-xl p-6 text-center text-slate-400 text-xs shadow-xs">Belum ada riwayat deposit</div>`;
+      }
+    }
+
+    async function initDashboard() {
+      const [sumRes, posisiRes, closedRes, divRes, depoRes] = await Promise.all([
+        fetchSheetData(['SUMMARY', 'Summary', 'summary']),
+        fetchSheetData(['POSISI_AKTIF', 'POSISI AKTIF', 'Posisi Aktif', 'posisi_aktif']),
+        fetchSheetData(['CLOSED_POSITION', 'CLOSED POSITION', 'Closed Position', 'closed_position', 'SAHAM_DIJUAL', 'Saham yang Telah Dijual', 'SAHAM YANG TELAH DIJUAL', 'CLOSED', 'Closed', 'CLOSED_POS']),
+        fetchSheetData(['DIVIDEN', 'Dividen', 'dividen']),
+        fetchSheetData(['CATATAN', 'Catatan', 'catatan', 'CATATAN A2:C', 'DEPOSIT', 'Deposit', 'LOG_DEPOSIT'])
+      ]);
+
+      try { renderSummaryCard(sumRes); } catch(e) { console.error("Error Summary:", e); }
+      try { renderPosisiAktif(posisiRes); } catch(e) { console.error("Error Posisi:", e); }
+      try { renderClosedPosition(closedRes); } catch(e) { console.error("Error Closed:", e); }
+      try { renderDividen(divRes); } catch(e) { console.error("Error Dividen:", e); }
+      try { renderDeposit(depoRes); } catch(e) { console.error("Error Deposit:", e); }
+
+      const now = new Date();
+      const formattedDate = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+      const formattedTime = now.toLocaleTimeString('id-ID');
+      document.getElementById('last-update').innerText = `Harga terakhir diperbarui ${formattedDate}, ${formattedTime}`;
+    }
+
+    initDashboard();
+    setInterval(initDashboard, 600000);
+  </script>
+</body>
+</html>
